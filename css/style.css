@@ -1,0 +1,1153 @@
+/*! HTML5 Boilerplate v9.0.1 | MIT License | https://html5boilerplate.com/ */
+
+/* main.css 3.0.0 | MIT License | https://github.com/h5bp/main.css#readme */
+/*
+ * What follows is the result of much research on cross-browser styling.
+ * Credit left inline and big thanks to Nicolas Gallagher, Jonathan Neal,
+ * Kroc Camen, and the H5BP dev community and team.
+ */
+
+/* ==========================================================================
+   Base styles: opinionated defaults
+   ========================================================================== */
+
+html {
+  color: #222;
+  font-size: 1em;
+  line-height: 1.4;
+}
+
+/*
+ * Remove text-shadow in selection highlight:
+ * https://twitter.com/miketaylr/status/12228805301
+ *
+ * Customize the background color to match your design.
+ */
+
+::-moz-selection {
+  background: #b3d4fc;
+  text-shadow: none;
+}
+
+::selection {
+  background: #b3d4fc;
+  text-shadow: none;
+}
+
+/*
+ * A better looking default horizontal rule
+ */
+
+hr {
+  display: block;
+  height: 1px;
+  border: 0;
+  border-top: 1px solid #ccc;
+  margin: 1em 0;
+  padding: 0;
+}
+
+/*
+ * Remove the gap between audio, canvas, iframes,
+ * images, videos and the bottom of their containers:
+ * https://github.com/h5bp/html5-boilerplate/issues/440
+ */
+
+audio,
+canvas,
+iframe,
+img,
+svg,
+video {
+  vertical-align: middle;
+}
+
+/*
+ * Remove default fieldset styles.
+ */
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * Allow only vertical resizing of textareas.
+ */
+
+textarea {
+  resize: vertical;
+}
+
+/* ==========================================================================
+   Author's custom styles
+   ========================================================================== */
+
+:root {
+  --bg: #f6efe7;
+  --card: #fffaf5;
+  --ink: #2d2320;
+  --muted: #7a6a62;
+  --accent: #c2410c;
+  --border: #e6d8cb;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 15% 20%, #fde4cf 0, transparent 40%),
+    radial-gradient(circle at 85% 80%, #f9d8d3 0, transparent 40%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.profile {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  gap: 10px;
+}
+
+.profile-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  box-shadow: 0 6px 16px -8px rgba(80, 40, 20, 0.3);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.profile-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Collapsed to a 44px circle; on hover it grows to reveal its label.
+   The home button grows left: flex-end keeps its icon pinned right, so the hidden label overflows off the left edge.
+   The back button (list.html) grows right instead. Both use .home-button__label for the label. */
+.home-button,
+.back-button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  width: auto;
+  max-width: 44px;
+  padding: 0 10px;
+  overflow: hidden;
+  border-radius: 22px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: max-width 0.25s ease, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.home-button svg,
+.back-button svg {
+  flex-shrink: 0;
+}
+
+.home-button__label {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.home-button:hover,
+.home-button:focus-visible,
+.back-button:hover,
+.back-button:focus-visible {
+  max-width: 220px;
+}
+
+.home-button:hover .home-button__label,
+.home-button:focus-visible .home-button__label,
+.back-button:hover .home-button__label,
+.back-button:focus-visible .home-button__label {
+  opacity: 1;
+  transition-delay: 0.08s;
+}
+
+.back-button {
+  justify-content: flex-start;
+}
+
+/* Holds the back button's 44px spot in the header, so it opens over the emoji instead of pushing the title */
+.back-button-slot {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+}
+
+.back-button-slot .back-button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+/* The emoji tile is taller than the open button, so hide it rather than let it peek out */
+.list-header__emoji {
+  transition: opacity 0.15s ease;
+}
+
+.list-header:has(.back-button:hover, .back-button:focus-visible) .list-header__emoji {
+  opacity: 0;
+}
+
+.profile-button:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+}
+
+/* Homepage */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--accent);
+  border-radius: 999px;
+  box-shadow: 0 12px 24px -12px rgba(194, 65, 12, 0.6);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.button:hover {
+  background: #a8370a;
+  transform: translateY(-1px);
+  box-shadow: 0 16px 28px -12px rgba(194, 65, 12, 0.7);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.3);
+}
+
+/* Lets .button work on <button> elements as well as links */
+button.button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button:disabled {
+  background: #d9cec5;
+  box-shadow: none;
+  color: #f5efe9;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Full-width, taller button used for the main actions */
+.button--large {
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  height: 64px;
+  border-radius: 20px;
+  font-size: 1.0625rem;
+}
+
+.create-registry {
+  margin-top: 20px;
+}
+
+/* Left column: lists panel fills the height, New Registry button underneath */
+.sidebar {
+  position: fixed;
+  top: 24px;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(380px, calc(100vw - 48px));
+}
+
+.new-registry {
+  flex-shrink: 0;
+}
+
+.list-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 12px;
+  padding: 20px;
+  box-sizing: border-box;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px -20px rgba(80, 40, 20, 0.25);
+}
+
+.list-panel__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.list-panel__title {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.list-panel__count {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.list-panel__gifts {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.list-panel__gift,
+.gift-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.list-panel__gift:last-child,
+.gift-list__item:last-child {
+  border-bottom: 0;
+}
+
+.list-panel__gift a,
+.gift-list__item a {
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.list-panel__gift a:hover,
+.gift-list__item a:hover {
+  text-decoration: underline;
+}
+
+.list-panel__empty,
+.gift-list__empty {
+  padding: 24px 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* On narrow screens the column joins the page flow, below the corner buttons */
+@media (max-width: 900px) {
+  body.home {
+    padding-top: 80px;
+  }
+
+  .sidebar {
+    position: static;
+    width: min(380px, 100%);
+  }
+
+  .list-panel {
+    flex: none;
+    height: 380px;
+  }
+}
+
+/* Registry page (list.html) */
+
+/* place-items is reset too: Chrome applies it to block layout, which would shrink and center the page */
+body.list-page {
+  display: block;
+  place-items: normal;
+  padding: 24px;
+}
+
+/* Title on the left, Add Gift in the middle, right column left empty for the corner buttons */
+.list-topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+/* Vertically centers the corner buttons with the 64px top bar */
+.list-page .profile {
+  top: 34px;
+  right: 24px;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.list-header__emoji {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 6px 16px -8px rgba(80, 40, 20, 0.3);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.list-header__name {
+  margin: 0;
+  overflow: hidden;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-content {
+  max-width: 640px;
+  margin: 32px auto 0;
+}
+
+.add-gift {
+  position: relative;
+  width: 300px;
+}
+
+/* Centered under the Add Gift button */
+.add-gift__popup {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(340px, calc(100vw - 48px));
+  padding: 18px;
+  box-sizing: border-box;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px -16px rgba(80, 40, 20, 0.35);
+  transform-origin: top center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(-6px) scale(0.96);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+}
+
+.add-gift__popup.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.gift-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* Square red button, the same 64px height as Add Gift */
+.delete-gifts {
+  flex-shrink: 0;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  background: #c62828;
+  border-radius: 20px;
+  box-shadow: 0 12px 24px -12px rgba(198, 40, 40, 0.6);
+}
+
+.delete-gifts:hover:not(:disabled) {
+  background: #a51f1f;
+  box-shadow: 0 16px 28px -12px rgba(198, 40, 40, 0.7);
+}
+
+.delete-gifts:focus-visible {
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.3);
+}
+
+/* Checkbox and name share a label, so clicking the name also ticks the box */
+.gift-list__select {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.gift-list__select input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.gift-list__item:has(input:checked) {
+  margin: 0 -12px;
+  padding-right: 16px;
+  padding-left: 16px;
+  background: #fbe9dc;
+  border-radius: 10px;
+}
+
+/* Gift Lists page (lists.html) */
+
+.lists-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.lists-new,
+.lists-export {
+  width: 240px;
+}
+
+/* Outlined version of .button for secondary actions */
+.button--secondary {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 16px -8px rgba(80, 40, 20, 0.3);
+  color: var(--accent);
+}
+
+.button--secondary:hover {
+  background: #fbe9dc;
+  border-color: var(--accent);
+  box-shadow: 0 6px 16px -8px rgba(80, 40, 20, 0.3);
+}
+
+.button--secondary[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: #fbe9dc;
+}
+
+/* Square green button, the same 64px height as the other actions.
+   Kept in the layout while hidden so the buttons beside it don't shift. */
+.export-go {
+  flex-shrink: 0;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  background: #2e7d32;
+  border-radius: 20px;
+  box-shadow: 0 12px 24px -12px rgba(46, 125, 50, 0.6);
+  visibility: hidden;
+}
+
+.export-go.is-visible {
+  visibility: visible;
+}
+
+.export-go:hover:not(:disabled) {
+  background: #256628;
+  box-shadow: 0 16px 28px -12px rgba(46, 125, 50, 0.7);
+}
+
+.export-go:focus-visible {
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.3);
+}
+
+.lists-hint {
+  margin: 0 0 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Export mode: lists are greyed out until clicked */
+.lists-grid.is-exporting .list-card {
+  cursor: pointer;
+}
+
+.lists-grid.is-exporting .list-card:not(.is-selected) {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+.lists-grid.is-exporting .list-card.is-selected {
+  border-color: #2e7d32;
+  box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.35), 0 20px 50px -20px rgba(80, 40, 20, 0.25);
+}
+
+.lists-grid.is-exporting .delete-list {
+  display: none;
+}
+
+.lists-content {
+  max-width: 960px;
+  margin: 32px auto 0;
+}
+
+.lists-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Lets each card's delete button sit on its corner */
+.lists-grid > li {
+  position: relative;
+}
+
+.list-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 18px;
+  box-sizing: border-box;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px -20px rgba(80, 40, 20, 0.25);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.list-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 24px 50px -20px rgba(80, 40, 20, 0.35);
+}
+
+.list-card:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+}
+
+.list-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* Long names wrap to a second line before being cut off */
+.list-card__name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.list-card__count {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.lists-empty {
+  grid-column: 1 / -1;
+  padding: 32px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* On narrow screens, the title sits beside the corner buttons and Add Gift goes full width below */
+@media (max-width: 900px) {
+  .list-topbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .list-header {
+    margin-right: 168px;
+  }
+
+  .add-gift {
+    flex: 1;
+    width: auto;
+  }
+
+  /* New Registry gets its own row; Export Registry and the green button share the next */
+  .lists-actions {
+    flex-wrap: wrap;
+  }
+
+  .lists-new {
+    flex: 1 1 100%;
+    width: auto;
+  }
+
+  .lists-export {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+/* On phones there's no room for the title beside the corner buttons, so it moves to its own line;
+   the back button and emoji stay up top, which clears the corner buttons without the extra margin */
+@media (max-width: 600px) {
+  .list-header {
+    flex-wrap: wrap;
+    row-gap: 14px;
+    margin-right: 0;
+  }
+
+  .list-header__name {
+    flex-basis: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+
+.add-gift__submit {
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+}
+
+.field__optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* Small round button sitting on a list card's top-left corner */
+.delete-list {
+  position: absolute;
+  top: -14px;
+  left: -14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  box-shadow: 0 6px 16px -8px rgba(80, 40, 20, 0.3);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.delete-list:hover,
+.delete-list:focus-visible {
+  outline: none;
+  background: #fdecec;
+  border-color: #c62828;
+  color: #c62828;
+}
+
+.gift-list {
+  margin: 20px 0 0;
+  padding: 8px 20px;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px -20px rgba(80, 40, 20, 0.25);
+}
+
+.registry {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 32px;
+  box-sizing: border-box;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px -20px rgba(80, 40, 20, 0.25);
+  text-align: center;
+}
+
+.registry__icon {
+  font-size: 2.5rem;
+}
+
+.registry__title {
+  margin: 8px 0 4px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.registry__subtitle {
+  margin: 0 0 32px;
+  color: var(--muted);
+}
+
+.field {
+  text-align: left;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.field__row {
+  display: flex;
+  gap: 10px;
+}
+
+.emoji-picker {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Square, matching the 52px height of the text input */
+.emoji-picker__button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.emoji-picker__button:hover {
+  border-color: var(--muted);
+}
+
+.emoji-picker__button:focus-visible,
+.emoji-picker__button[aria-expanded="true"] {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+}
+
+.emoji-picker__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, 44px);
+  gap: 4px;
+  padding: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 20px 40px -16px rgba(80, 40, 20, 0.35);
+  transform-origin: top left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.96);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+}
+
+.emoji-picker__menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.emoji-picker__option {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  font-size: 1.375rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.emoji-picker__option:hover,
+.emoji-picker__option:focus-visible {
+  outline: none;
+  background: #fbe9dc;
+}
+
+.emoji-picker__option.is-selected {
+  background: #fbe9dc;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.text-input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink);
+  font: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.text-input::placeholder {
+  color: #b3a59c;
+}
+
+.text-input:hover {
+  border-color: var(--muted);
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+}
+
+.select {
+  position: relative;
+}
+
+/* Custom chevron in place of the native arrow */
+.select::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.select select {
+  width: 100%;
+  padding: 14px 44px 14px 16px;
+  appearance: none;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.select select:hover {
+  border-color: var(--muted);
+}
+
+.select select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+}
+
+/* ==========================================================================
+   Helper classes
+   ========================================================================== */
+
+/*
+ * Hide visually and from screen readers
+ */
+
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+/*
+ * Hide only visually, but have it available for screen readers:
+ * https://snook.ca/archives/html_and_css/hiding-content-for-accessibility
+ *
+ * 1. For long content, line feeds are not interpreted as spaces and small width
+ *    causes content to wrap 1 word per line:
+ *    https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe
+ */
+
+.visually-hidden {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+  /* 1 */
+}
+
+/*
+ * Extends the .visually-hidden class to allow the element
+ * to be focusable when navigated to via the keyboard:
+ * https://www.drupal.org/node/897638
+ */
+
+.visually-hidden.focusable:active,
+.visually-hidden.focusable:focus {
+  clip: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  position: static;
+  white-space: inherit;
+  width: auto;
+}
+
+/*
+ * Hide visually and from screen readers, but maintain layout
+ */
+
+.invisible {
+  visibility: hidden;
+}
+
+/*
+ * Clearfix: contain floats
+ *
+ * The use of `table` rather than `block` is only necessary if using
+ * `::before` to contain the top-margins of child elements.
+ */
+
+.clearfix::before,
+.clearfix::after {
+  content: "";
+  display: table;
+}
+
+.clearfix::after {
+  clear: both;
+}
+
+/* ==========================================================================
+   EXAMPLE Media Queries for Responsive Design.
+   These examples override the primary ('mobile first') styles.
+   Modify as content requires.
+   ========================================================================== */
+
+@media only screen and (min-width: 35em) {
+  /* Style adjustments for viewports that meet the condition */
+}
+
+@media print,
+  (-webkit-min-device-pixel-ratio: 1.25),
+  (min-resolution: 1.25dppx),
+  (min-resolution: 120dpi) {
+  /* Style adjustments for high resolution devices */
+}
+
+/* ==========================================================================
+   Print styles.
+   Inlined to avoid the additional HTTP request:
+   https://www.phpied.com/delay-loading-your-print-css/
+   ========================================================================== */
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: #fff !important;
+    color: #000 !important;
+    /* Black prints faster */
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+  }
+
+  abbr[title]::after {
+    content: " (" attr(title) ")";
+  }
+
+  /*
+   * Don't show links that are fragment identifiers,
+   * or use the `javascript:` pseudo protocol
+   */
+  a[href^="#"]::after,
+  a[href^="javascript:"]::after {
+    content: "";
+  }
+
+  pre {
+    white-space: pre-wrap !important;
+  }
+
+  pre,
+  blockquote {
+    border: 1px solid #999;
+    page-break-inside: avoid;
+  }
+
+  tr,
+  img {
+    page-break-inside: avoid;
+  }
+
+  p,
+  h2,
+  h3 {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+}
+
