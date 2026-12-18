@@ -63,10 +63,33 @@
         </a>
       </span>
       <span class="list-header__emoji" id="list-emoji" aria-hidden="true">🎁</span>
-      <h1 class="list-header__name" id="list-name">Untitled Registry</h1>
+      <h1 class="list-header__name">
+        <button class="list-header__name-button" id="list-name-button" type="button" title="Rename this registry">
+          <span class="list-header__name-text" id="list-name">Untitled Registry</span>
+          <svg class="list-header__name-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+        </button>
+        <input class="list-header__name-input" id="list-name-input" type="text" aria-label="Registry name" maxlength="100" autocomplete="off" hidden>
+      </h1>
     </header>
 
     <div class="gift-actions">
+      <div class="move-registry">
+        <button class="button move-registry__button" id="move-registry-button" type="button" aria-label="Move selected gifts to another registry" title="Move selected gifts to another registry" aria-haspopup="menu" aria-expanded="false" aria-controls="move-registry-menu" disabled>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 8h13l-4-4"/>
+            <path d="M20 16H7l4 4"/>
+          </svg>
+        </button>
+
+        <div class="move-registry__menu" id="move-registry-menu" role="menu" aria-label="Move selected gifts to">
+          <p class="move-registry__title">Move selected gifts to…</p>
+          <div class="move-registry__options" id="move-registry-options"></div>
+        </div>
+      </div>
+
       <div class="add-gift">
         <button class="button button--large" id="add-gift-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="add-gift-popup">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true">
@@ -86,6 +109,22 @@
             <input class="text-input" type="url" id="gift-link" placeholder="https://…" autocomplete="off">
           </div>
 
+          <div class="field">
+            <label class="field__label" for="gift-price">Price <span class="field__optional">(optional)</span></label>
+            <div class="price-input">
+              <span class="price-input__symbol" aria-hidden="true">$</span>
+              <input class="text-input" type="text" id="gift-price" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-describedby="gift-price-error">
+            </div>
+            <p class="field__error" id="gift-price-error" hidden>Enter a price like 25 or 19.99</p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="gift-category">Category <span class="field__optional">(optional)</span></label>
+            <div class="select">
+              <select id="gift-category"></select>
+            </div>
+          </div>
+
           <button class="button add-gift__submit" id="add-gift-submit" type="submit" disabled>Add Gift</button>
         </form>
       </div>
@@ -102,6 +141,17 @@
   </div>
 
   <main class="list-content">
+    <div class="category-bar">
+      <form class="category-form" id="category-form" aria-label="Add a category" novalidate>
+        <input class="text-input" type="text" id="category-name" placeholder="New category, e.g. Kitchen" aria-label="New category name" autocomplete="off">
+        <button class="button category-form__submit" id="category-submit" type="submit" disabled>Add Category</button>
+      </form>
+
+      <div class="select move-gifts">
+        <select id="move-gifts-select" aria-label="Move selected gifts to a category" disabled></select>
+      </div>
+    </div>
+
     <ul class="gift-list" id="gift-list"></ul>
   </main>
 

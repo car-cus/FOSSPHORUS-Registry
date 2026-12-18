@@ -317,6 +317,26 @@ button.button {
   font-weight: 600;
 }
 
+/* Looks like the plain title until hovered, then shows it's a link to the Gift Lists page */
+.list-panel__title-link {
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.list-panel__title-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.list-panel__title-link:focus-visible {
+  outline: none;
+  color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+}
+
 .list-panel__count {
   color: var(--muted);
   font-size: 0.875rem;
@@ -437,6 +457,84 @@ body.list-page {
   white-space: nowrap;
 }
 
+/* The title is a button that turns into a text box for renaming the registry.
+   It keeps the heading's look; a pencil and underline appear on hover. */
+.list-header__name-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.list-header__name-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.15s;
+}
+
+.list-header__name-icon {
+  flex-shrink: 0;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.list-header__name-button:hover:not(:disabled) .list-header__name-text,
+.list-header__name-button:focus-visible .list-header__name-text {
+  text-decoration-color: var(--border);
+}
+
+.list-header__name-button:hover:not(:disabled) .list-header__name-icon,
+.list-header__name-button:focus-visible .list-header__name-icon {
+  opacity: 1;
+}
+
+.list-header__name-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+}
+
+.list-header__name-button:disabled {
+  cursor: default;
+}
+
+/* Let the text box's focus ring show past the heading, which otherwise clips to cut off long names */
+.list-header__name:has(.list-header__name-input:not([hidden])) {
+  overflow: visible;
+}
+
+/* Negative margins keep the typed text exactly where the title was, so nothing shifts when editing starts */
+.list-header__name-input {
+  width: calc(100% + 11px);
+  margin: -3px 0 -3px -11px;
+  padding: 2px 10px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.list-header__name-input:focus {
+  outline: none;
+}
+
 .list-content {
   max-width: 640px;
   margin: 32px auto 0;
@@ -481,6 +579,123 @@ body.list-page {
   gap: 12px;
 }
 
+/* Moving gifts to another registry: a square outlined button, the same 64px height as Add Gift */
+.move-registry {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.move-registry__button {
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 6px 16px -8px rgba(80, 40, 20, 0.3);
+  color: var(--accent);
+}
+
+button.move-registry__button {
+  border: 1px solid var(--border);
+}
+
+.move-registry__button:hover:not(:disabled),
+.move-registry__button[aria-expanded="true"] {
+  background: #fbe9dc;
+  border-color: var(--accent);
+  box-shadow: 0 6px 16px -8px rgba(80, 40, 20, 0.3);
+}
+
+.move-registry__button:disabled {
+  border-color: transparent;
+}
+
+.move-registry__menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 5;
+  width: min(300px, calc(100vw - 48px));
+  padding: 8px;
+  box-sizing: border-box;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px -16px rgba(80, 40, 20, 0.35);
+  transform-origin: top left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.96);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+}
+
+.move-registry__menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.move-registry__title {
+  margin: 6px 10px 8px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* Long lists of registries scroll inside the menu */
+.move-registry__options {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.move-registry__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.move-registry__option:hover,
+.move-registry__option:focus-visible {
+  outline: none;
+  background: #fbe9dc;
+}
+
+.move-registry__emoji {
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.move-registry__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.move-registry__count {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
 /* Square red button, the same 64px height as Add Gift */
 .delete-gifts {
   flex-shrink: 0;
@@ -502,14 +717,89 @@ body.list-page {
   box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.3);
 }
 
-/* Checkbox and name share a label, so clicking the name also ticks the box */
-.gift-list__select {
+/* Checkbox and name, side by side, taking the row's spare width */
+.gift-list__main {
   display: flex;
   flex: 1;
   align-items: center;
-  gap: 12px;
+  gap: 4px;
   min-width: 0;
+}
+
+/* The checkbox's label is padded to give it a bigger click target */
+.gift-list__select {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  margin: -8px 0 -8px -8px;
+  padding: 8px;
   cursor: pointer;
+}
+
+/* The gift's name: clicking it renames the gift, like the registry title.
+   It keeps the plain-text look; a pencil and underline appear on hover. */
+.gift-name__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 2px 4px;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gift-name__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-decoration: underline transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s;
+}
+
+.gift-name__icon {
+  flex-shrink: 0;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.gift-name__button:hover .gift-name__text,
+.gift-name__button:focus-visible .gift-name__text {
+  text-decoration-color: var(--border);
+}
+
+.gift-name__button:hover .gift-name__icon,
+.gift-name__button:focus-visible .gift-name__icon {
+  opacity: 1;
+}
+
+.gift-name__button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+}
+
+/* Negative margins keep the typed text where the name was, so the row doesn't jump */
+.gift-name__input {
+  flex: 1;
+  min-width: 0;
+  margin: -3px 0 -3px -5px;
+  padding: 4px 8px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+  color: var(--ink);
+  font: inherit;
+}
+
+.gift-name__input:focus {
+  outline: none;
 }
 
 .gift-list__select input {
@@ -749,6 +1039,146 @@ body.list-page {
   height: 48px;
 }
 
+/* Gift prices on list.html: clicking one edits it in place, like a gift's name.
+   The pencil shows on the price's left on hover, since the price sits at the row's right edge. */
+.gift-price {
+  flex-shrink: 0;
+}
+
+.gift-price__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.gift-price__text {
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s, color 0.15s;
+}
+
+/* Gifts without a price get a quiet prompt instead */
+.gift-price__text--empty {
+  color: #b3a59c;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.gift-price__icon {
+  flex-shrink: 0;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.gift-price__button:hover .gift-price__text,
+.gift-price__button:focus-visible .gift-price__text {
+  text-decoration-color: var(--border);
+}
+
+.gift-price__button:hover .gift-price__text--empty,
+.gift-price__button:focus-visible .gift-price__text--empty {
+  color: var(--accent);
+}
+
+.gift-price__button:hover .gift-price__icon,
+.gift-price__button:focus-visible .gift-price__icon {
+  opacity: 1;
+}
+
+.gift-price__button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+}
+
+.gift-price__box {
+  position: relative;
+  display: flex;
+  margin: -3px 0;
+}
+
+.gift-price__symbol {
+  position: absolute;
+  top: 50%;
+  left: 9px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Right-aligned, so the amount stays where the price was shown */
+.gift-price__input {
+  width: 110px;
+  padding: 4px 8px 4px 22px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.gift-price__input:focus {
+  outline: none;
+}
+
+.gift-price__input[aria-invalid="true"] {
+  border-color: #c62828;
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.15);
+}
+
+/* "$" sits inside the box, before the typed amount */
+.price-input {
+  position: relative;
+  display: flex;
+}
+
+.price-input__symbol {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.price-input .text-input {
+  padding-left: 30px;
+}
+
+/* Every box in the Add Gift popup spans its full width */
+.add-gift__popup .text-input {
+  width: 100%;
+}
+
+.text-input[aria-invalid="true"],
+.text-input[aria-invalid="true"]:focus {
+  border-color: #c62828;
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.15);
+}
+
+.field__error {
+  margin: 6px 0 0;
+  color: #c62828;
+  font-size: 0.8125rem;
+}
+
 .field__optional {
   color: var(--muted);
   font-weight: 400;
@@ -780,6 +1210,137 @@ body.list-page {
   background: #fdecec;
   border-color: #c62828;
   color: #c62828;
+}
+
+/* Categories (subcategories of a registry) on list.html */
+
+.category-bar {
+  display: flex;
+  gap: 12px;
+}
+
+.category-form {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+}
+
+.category-form__submit {
+  flex-shrink: 0;
+  justify-content: center;
+  height: 52px;
+  padding: 0 20px;
+  border-radius: 12px;
+}
+
+.move-gifts {
+  flex-shrink: 0;
+  width: 210px;
+}
+
+.select select:disabled {
+  background: #f8f3ee;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.select select:disabled:hover {
+  border-color: var(--border);
+}
+
+.gift-list__category {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 14px 4px 8px;
+  border-bottom: 2px solid var(--border);
+}
+
+.gift-list__category:first-child {
+  margin-top: 0;
+}
+
+.gift-list__category-name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gift-list__category-count {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* No line between a category's last gift and the next heading, which has its own */
+.gift-list__item:has(+ .gift-list__category) {
+  border-bottom: 0;
+}
+
+.gift-list__category-empty {
+  padding: 14px 4px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.delete-category {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.delete-category:hover,
+.delete-category:focus-visible {
+  outline: none;
+  background: #fdecec;
+  border-color: #c62828;
+  color: #c62828;
+}
+
+/* Category headings in the homepage panel */
+.list-panel__category {
+  padding: 14px 4px 6px;
+  border-bottom: 2px solid var(--border);
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.list-panel__category:first-child {
+  padding-top: 4px;
+}
+
+.list-panel__gift:has(+ .list-panel__category) {
+  border-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .category-bar {
+    flex-direction: column;
+  }
+
+  .move-gifts {
+    width: auto;
+  }
 }
 
 .gift-list {
